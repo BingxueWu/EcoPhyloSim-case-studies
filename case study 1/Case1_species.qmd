@@ -76,10 +76,10 @@ df_allNeu  <- rbind(df_globalNeu, df_localNeu)
 
 # Calculate mean SAC across 10 replicates
 df_meanNeu <- df_allNeu %>%
-  group_by(size, dispersal) %>%
+  group_by(area, dispersal) %>%
   summarise(
-    Mean    = mean(sr.Mean),
-    SE      = sd(sr.Mean) / sqrt(n()),     
+    Mean    = mean(richness),
+    SE      = sd(richness) / sqrt(n()),     
     UpperCI = Mean + SE,
     LowerCI = Mean - SE,
     .groups = "drop"
@@ -131,10 +131,10 @@ df_allEnv    <- rbind(df_globalEnv, df_localEnv)
 
 # Average of 10 trials
 df_meanEnv <- df_allEnv %>%
-  group_by(size, dispersal) %>%
+  group_by(area, dispersal) %>%
   summarise(
-    Mean    = mean(sr.Mean),
-    SE      = sd(sr.Mean) / sqrt(n()),     
+    Mean    = mean(richness),
+    SE      = sd(richness) / sqrt(n()),     
     UpperCI = Mean + SE,
     LowerCI = Mean - SE,
     .groups = "drop"
@@ -184,10 +184,10 @@ df_allDen    <- rbind(df_globalDen, df_localDen)
 
 # Average of 10 trials
 df_meanDen <- df_allDen %>%
-  group_by(size, dispersal) %>%
+  group_by(area, dispersal) %>%
   summarise(
-    Mean    = mean(sr.Mean),
-    SE      = sd(sr.Mean) / sqrt(n()),     
+    Mean    = mean(richness),
+    SE      = sd(richness) / sqrt(n()),     
     UpperCI = Mean + SE,
     LowerCI = Mean - SE,
     .groups = "drop"
@@ -240,10 +240,10 @@ df_allCom    <- rbind(df_globalCom, df_localCom)
 
 # Average of 10 trials
 df_meanCom <- df_allCom %>%
-  group_by(size, dispersal) %>%
+  group_by(area, dispersal) %>%
   summarise(
-    Mean    = mean(sr.Mean),
-    SE      = sd(sr.Mean) / sqrt(n()),     
+    Mean    = mean(richness),
+    SE      = sd(richness) / sqrt(n()),     
     UpperCI = Mean + SE,
     LowerCI = Mean - SE,
     .groups = "drop"
@@ -256,7 +256,7 @@ Figures
 
 ```{r}
 ### Neutral model
-P1 <- ggplot(df_meanNeu, aes(x = size, y = Mean, linetype = dispersal)) +
+P1 <- ggplot(df_meanNeu, aes(x = area, y = Mean, linetype = dispersal)) +
   geom_ribbon(aes(ymin = LowerCI, ymax = UpperCI),
               fill = "pink", alpha = 0.2, color = NA) +
   geom_errorbar(aes(ymin = LowerCI, ymax = UpperCI),
@@ -279,7 +279,7 @@ P1 <- ggplot(df_meanNeu, aes(x = size, y = Mean, linetype = dispersal)) +
 
 
 ### Environmental model
-P2 <- ggplot(df_meanEnv, aes(x = size, y = Mean, linetype = dispersal)) +
+P2 <- ggplot(df_meanEnv, aes(x = area, y = Mean, linetype = dispersal)) +
   geom_ribbon(aes(ymin = LowerCI, ymax = UpperCI),
               fill = "darkgreen", alpha = 0.2, color = NA) +
   geom_errorbar(aes(ymin = LowerCI, ymax = UpperCI),
@@ -302,7 +302,7 @@ P2 <- ggplot(df_meanEnv, aes(x = size, y = Mean, linetype = dispersal)) +
 
 
 ### Density Dependent model
-P3 <- ggplot(df_meanDen, aes(x = size, y = Mean, linetype = dispersal)) +
+P3 <- ggplot(df_meanDen, aes(x = area, y = Mean, linetype = dispersal)) +
   geom_ribbon(aes(ymin = LowerCI, ymax = UpperCI),
               fill = "darkblue", alpha = 0.2, color = NA) +
   geom_errorbar(aes(ymin = LowerCI, ymax = UpperCI),
@@ -325,7 +325,7 @@ P3 <- ggplot(df_meanDen, aes(x = size, y = Mean, linetype = dispersal)) +
 
 
 ### Combination model
-P4 <- ggplot(df_meanCom, aes(x = size, y = Mean, linetype = dispersal)) +
+P4 <- ggplot(df_meanCom, aes(x = area, y = Mean, linetype = dispersal)) +
   geom_ribbon(aes(ymin = LowerCI, ymax = UpperCI),
               fill = "orange", alpha = 0.2, color = NA) +
   geom_errorbar(aes(ymin = LowerCI, ymax = UpperCI),
